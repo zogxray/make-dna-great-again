@@ -506,13 +506,13 @@ class PgsScreen(Screen):
         t = Text()
         for menu in self.menus:
             key, label = menu["id"], menu["title"]
-            sty = "bold reverse #729fcf" if key == self.list_tab else "#AEA5B8"
+            sty = "bold reverse #D4AD72" if key == self.list_tab else "#AEA5B8"
             t.append(f" {label} ", style=click(f"screen.set_list_tab({key!r})", sty))
         t.append(" L", style="#8A8294")
         if self.list_tab == "browse":
             t.append("\n")
             for gate, lab in BROWSE_GATE_LABELS:
-                sty = "bold reverse #729fcf" if gate == self.browse_gate else "#8A8294"
+                sty = "bold reverse #D4AD72" if gate == self.browse_gate else "#8A8294"
                 t.append(f" {lab} ", style=click(f"screen.set_browse_gate({gate!r})", sty))
             t.append(" F", style="#71697A")
         try:
@@ -650,7 +650,7 @@ class PgsScreen(Screen):
     def refresh_over(self) -> None:
         t = Text()
         for key, label in TABS:
-            sty = "bold reverse #729fcf" if key == self.tab else "#AEA5B8"
+            sty = "bold reverse #D4AD72" if key == self.tab else "#AEA5B8"
             t.append(f" {label} ", style=click(f"screen.set_over_tab({key!r})", sty))
             t.append(" ")
         t.append("V", style="#8A8294")

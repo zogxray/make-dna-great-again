@@ -275,7 +275,7 @@ class TreeModel:
         t.append(" " + f"{d:,}".rjust(7), style=style)
         t.append(
             " ↓" + str(node.get("height", 0)).ljust(3),
-            style=("bold #729fcf" if node.get("deep") else DIM),
+            style=("bold #D4AD72" if node.get("deep") else DIM),
         )
         return t
 
@@ -1401,7 +1401,7 @@ class TreeScreen(Screen):
         node = self.hg_nodes.get(self.current) if self.current else None
         if node and node.get("placeholder"):
             label = " 1 Overview "
-            t.append(label, style="bold reverse #729fcf")
+            t.append(label, style="bold reverse #D4AD72")
             t.append("· skeleton — other tabs after Discover", style="#8A8294")
             specs.append((0, len(label), 0, 0))
         else:
@@ -1412,7 +1412,7 @@ class TreeScreen(Screen):
                     t.append("\n")
                     row += 1
                     col = 0
-                style = "bold reverse #729fcf" if i == self.section else "#AEA5B8"
+                style = "bold reverse #D4AD72" if i == self.section else "#AEA5B8"
                 key = SECTION_LABELS[i] if i < len(SECTION_LABELS) else "·"
                 label = f" {key} {tb.title} "
                 t.append(label, style=style)
@@ -1536,7 +1536,7 @@ class TreeScreen(Screen):
             our = self.view.our_styles.get(n) if n in self.view.mine else None
             if n == self.current:
                 style = f"bold {our}" if our else (
-                    "bold #53A94B" if n in self.view.mine else "bold #729fcf"
+                    "bold #53A94B" if n in self.view.mine else "bold #D4AD72"
                 )
             elif our:
                 style = our
@@ -2608,7 +2608,7 @@ class TreeScreen(Screen):
             if v is None:
                 body.append(f"\n{k}\n", style="bold #FBF6F0")
             else:
-                body.append(f"  {k:<26}", style="#729fcf")
+                body.append(f"  {k:<26}", style="#D4AD72")
                 body.append(f"{v}\n")
         body.append("\n")
         noise = bool(self.branch and (
@@ -2665,7 +2665,7 @@ class TreeScreen(Screen):
                 continue
             any_row = True
             title = titles.get(key, key)
-            t.append(f"\n{title} · {len(items)}\n", style="bold #729fcf")
+            t.append(f"\n{title} · {len(items)}\n", style="bold #D4AD72")
             for x in list(items)[:300]:
                 t.append(f"  {fmt(x)}\n")
             if len(items) > 300:

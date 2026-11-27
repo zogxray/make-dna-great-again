@@ -265,7 +265,7 @@ class GenomeScreen(Screen):
                 bit = f"{inf.get('format') or ''}" + (f" · {bl}" if bl else "")
                 mixed = "mixed" in (bl or "")
                 t.append("  " + fit(bit, PROMPT_W) + "\n",
-                         style="#729fcf" if mixed else "#AEA5B8")
+                         style="#D4AD72" if mixed else "#AEA5B8")
         t.append("  " + fit(short_path(p.parent), PROMPT_W), style="#71697A")
         return t
 

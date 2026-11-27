@@ -270,7 +270,7 @@ class DataScreen(Screen):
         options: list[Option] = []
         for title, keys in SOURCE_GROUPS:
             head = Text()
-            head.append(f"▸ {title}", style="bold #729fcf")
+            head.append(f"▸ {title}", style="bold #D4AD72")
             options.append(
                 Option(title, id=f"grp:{title}", disabled=True, lines=_text_lines(head)),
             )
@@ -475,10 +475,10 @@ class DataScreen(Screen):
             extra = f" · +{n_q} queued" if n_q else ""
             t.append(
                 "  " + fit(f"{mark}{job_line(job)}{extra}", PROMPT_W) + "\n",
-                style="#729fcf",
+                style="#D4AD72",
             )
         elif n_q:
-            t.append("  " + fit(f"○ {n_q} queued", PROMPT_W) + "\n", style="#729fcf")
+            t.append("  " + fit(f"○ {n_q} queued", PROMPT_W) + "\n", style="#D4AD72")
         else:
             t.append(
                 "  " + fit(st.summary if st else "checking…", PROMPT_W) + "\n",
@@ -561,7 +561,7 @@ class DataScreen(Screen):
         t.append(f"\n{s.about}\n", style="#C3BCCC")
 
         gname, gstyle = self._genome_label()
-        t.append("\nACTIVE GENOME (F1)\n", style="bold #729fcf")
+        t.append("\nACTIVE GENOME (F1)\n", style="bold #D4AD72")
         t.append("  File: ", style="#AEA5B8")
         t.append(f"{gname}\n", style=gstyle)
         if self.genome and self.genome.exists():
@@ -579,7 +579,7 @@ class DataScreen(Screen):
                 style="#8A8294",
             )
 
-        t.append("\nLOCATION\n", style="bold #729fcf")
+        t.append("\nLOCATION\n", style="bold #D4AD72")
         if s.kind == "secret":
             if s.key == "gemini":
                 try:
@@ -621,13 +621,13 @@ class DataScreen(Screen):
         t.append(f"{s.size_hint}\n")
 
         if st and st.facts:
-            t.append("\nCONTENT\n", style="bold #729fcf")
+            t.append("\nCONTENT\n", style="bold #D4AD72")
             for k, v in st.facts:
                 t.append(f"  {k}: ", style="#AEA5B8")
                 t.append(f"{v}\n")
 
         if st and st.files:
-            t.append("\nFILES\n", style="bold #729fcf")
+            t.append("\nFILES\n", style="bold #D4AD72")
             w = min(58, max(len(r.name) for r in st.files))
             for r in st.files:
                 t.append(f"  {'✔' if r.ok else '✖'} ", style="#53A94B" if r.ok else "#8BAB4A")
@@ -640,7 +640,7 @@ class DataScreen(Screen):
         job = JOBS.get(s.key)
         queued = JOBS.queued_for(s.key)
         if job or queued:
-            t.append("\nTASK\n", style="bold #729fcf")
+            t.append("\nTASK\n", style="bold #D4AD72")
         if job:
             style = JOB_STYLE.get(job.status, "#AEA5B8")
             t.append(f"  {job.status.upper()}", style=f"bold {style}")
@@ -650,7 +650,7 @@ class DataScreen(Screen):
             if job.active:
                 t.append(f"  {job.stage}\n")
                 if job.fraction is not None:
-                    t.append("  " + bar(job.fraction, 40).ljust(40), style="#729fcf")
+                    t.append("  " + bar(job.fraction, 40).ljust(40), style="#D4AD72")
                     t.append(f" {job.fraction:6.1%}\n")
                 size = (
                     _amount(job, job.done)
@@ -673,7 +673,7 @@ class DataScreen(Screen):
         t.append("Press the key (or KeyBar).\n\n", style="#8A8294")
 
         def action(key: str, text: str) -> None:
-            t.append(f"[{key}] ", style="bold #729fcf")
+            t.append(f"[{key}] ", style="bold #D4AD72")
             t.append(text + "\n\n")
 
         if s.kind == "secret":
@@ -696,7 +696,7 @@ class DataScreen(Screen):
                 t.append(f"[1–5]  {plan}\n\n", style="#8A8294")
             else:
                 tip = plan.tip or "—"
-                t.append(f"Discover fetch stages · tip {tip}\n", style="bold #729fcf")
+                t.append(f"Discover fetch stages · tip {tip}\n", style="bold #D4AD72")
                 t.append("Busy slot → queue (F8).\n\n", style="#8A8294")
                 keys = ("1", "2", "3", "4", "5")
                 stages = ("our", "children", "genome", "all_genomes", "tree")

@@ -219,7 +219,7 @@ class SamplesScreen(Screen):
             who = fit(who, 14).ljust(14)
             fname = fit(f.basename or str(f.id), 32)
             prefix = f"{mark}{local}{db} "
-            pref_fill = _hex_rgba("#729fcf" if f.id in self.marked else "#71697A")
+            pref_fill = _hex_rgba("#D4AD72" if f.id in self.marked else "#71697A")
             runs = [
                 (prefix, pref_fill),
                 (f"{glyph}{comp} ", style),

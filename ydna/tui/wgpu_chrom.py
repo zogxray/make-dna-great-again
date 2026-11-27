@@ -262,14 +262,14 @@ class WgpuChromView(ScrollView):
             assert self.genome
             b = self.genome.chrom_build(name)
             maj = self.genome.build_detected or self.genome.build
-            t.append("▾ " if name in self.expanded else "▸ ", style="#729fcf")
+            t.append("▾ " if name in self.expanded else "▸ ", style="#D4AD72")
             t.append(name.ljust(NAME_W - 2), style="bold #FBF6F0")
             t.append(f"{c.n:,}".rjust(COUNT_W), style="bold")
             tag = b if b in ("37", "38") else ("?" if b == "uncertain" else "—")
-            t.append(f" {tag:>3}", style="#729fcf" if b and maj and b != maj else "#AEA5B8")
+            t.append(f" {tag:>3}", style="#D4AD72" if b and maj and b != maj else "#AEA5B8")
             t.append("  " + span(c).ljust(SPAN_W), style="#C3BCCC")
             dip = c.classes["het"] + c.classes["hom"]
-            t.append(f"  {pct(c.classes['het'], dip):>6}" if dip else "       —", style="#729fcf")
+            t.append(f"  {pct(c.classes['het'], dip):>6}" if dip else "       —", style="#D4AD72")
             t.append(f"  {pct(c.nocall, c.n, 2):>8}", style="#AEA5B8")
             t.append(f"  {pct(c.named, c.n, 0):>5}", style="#AEA5B8")
         elif kind == INFO:

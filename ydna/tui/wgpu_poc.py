@@ -8,11 +8,29 @@ from ..workspaces.base import MODE_LABELS
 
 
 def _crt_theme():
+    """Use the same YDNA_DARK theme as the Textual version — the library
+    renders whatever colors the app sends, so there's no reason to use a
+    different palette for wgpu."""
     from textual_wgpu.theme import Theme
 
-    from ..theme import crt
+    from ..theme.harmony import YDNA_DARK
 
-    return Theme.from_mapping(crt.theme_mapping())
+    return Theme(
+        name=YDNA_DARK.name,
+        primary=YDNA_DARK.primary,
+        secondary=YDNA_DARK.secondary,
+        warning=YDNA_DARK.warning,
+        error=YDNA_DARK.error,
+        success=YDNA_DARK.success,
+        accent=YDNA_DARK.accent,
+        foreground=YDNA_DARK.foreground,
+        background=YDNA_DARK.background,
+        surface=YDNA_DARK.surface,
+        panel=YDNA_DARK.panel,
+        boost=YDNA_DARK.boost,
+        dark=True,
+        variables=dict(YDNA_DARK.variables),
+    )
 
 
 def build_wgpu_app():
@@ -23,7 +41,6 @@ def build_wgpu_app():
     from .app_api import active_jobs_count, register_click_meta
 
     register_click_meta()
-    crt.apply_styles()
     tw_fonts.configure(mono_paths=crt.MONO_PATHS, width_scale=crt.WIDTH_SCALE)
 
     from .wgpu_chat import ChatScreen
@@ -60,7 +77,7 @@ def build_wgpu_app():
         theme=theme,
         title="MDGA · CRT",
         start="genome",
-        post_fx={"bloom": crt.BLOOM, "scanlines": crt.SCANLINES},
+        post_fx={"bloom": 0.0, "scanlines": 0.0},
     )
     last_jobs = [-1]
 
